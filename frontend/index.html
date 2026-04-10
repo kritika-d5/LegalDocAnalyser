@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supreme Court Legal Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0f;
+      min-height: 100vh;
+      color: #ffffff;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated moving background */
+    .background-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: linear-gradient(45deg, #0a0a0f 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    .floating-shapes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 50%;
+      animation: float 20s infinite linear;
+    }
+
+    .shape:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      left: 10%;
+      animation-delay: 0s;
+      animation-duration: 20s;
+    }
+
+    .shape:nth-child(2) {
+      width: 120px;
+      height: 120px;
+      left: 20%;
+      animation-delay: 2s;
+      animation-duration: 25s;
+    }
+
+    .shape:nth-child(3) {
+      width: 60px;
+      height: 60px;
+      left: 70%;
+      animation-delay: 4s;
+      animation-duration: 18s;
+    }
+
+    .shape:nth-child(4) {
+      width: 100px;
+      height: 100px;
+      left: 80%;
+      animation-delay: 6s;
+      animation-duration: 22s;
+    }
+
+    .shape:nth-child(5) {
+      width: 90px;
+      height: 90px;
+      left: 50%;
+      animation-delay: 8s;
+      animation-duration: 24s;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Dashboard Header */
+    .dashboard-header {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #64b5f6 0%, #1976d2 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .brand-info h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, #64b5f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-info p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .nav-section {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #64b5f6;
+    }
+
+    .nav-link.active {
+      background: rgba(100, 181, 246, 0.2);
+      color: #64b5f6;
+    }
+
+    .user-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #42a5f5 0%, #1976d2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .user-role {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #42a5f5 0%, #1976d2 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(66, 165, 245, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(66, 165, 245, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Main Content */
+    .main-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      animation: slideUp 0.8s ease-out 0.2s both;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #64b5f6;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    .search-section {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      animation: slideUp 0.8s ease-out 0.4s both;
+    }
+
+    .search-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #ffffff 0%, #64b5f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .search-subtitle {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .search-container {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 1.4rem 1.8rem;
+      font-size: 1.1rem;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      color: #ffffff;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .search-input:focus {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(100, 181, 246, 0.6);
+      box-shadow: 0 0 0 4px rgba(100, 181, 246, 0.1), 0 12px 40px rgba(0, 0, 0, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .search-btn {
+      padding: 1.4rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #42a5f5 0%, #1976d2 100%);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 6px 25px rgba(66, 165, 245, 0.3);
+      position: relative;
+      overflow: hidden;
+      min-width: 140px;
+    }
+
+    .search-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.6s;
+    }
+
+    .search-btn:hover::before {
+      left: 100%;
+    }
+
+    .search-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(66, 165, 245, 0.4);
+    }
+
+    .results {
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .result-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      animation: slideInCard 0.6s ease-out forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .result-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, #42a5f5, #1976d2);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .result-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+    }
+
+    .result-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #64b5f6;
+      margin-bottom: 1rem;
+    }
+
+    .result-content {
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .result-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .score {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.6rem 1.2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .download-btn {
+      padding: 0.8rem 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: rgba(76, 175, 80, 0.2);
+      color: #81c784;
+      border: 1px solid rgba(76, 175, 80, 0.3);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .download-btn:hover {
+      background: rgba(76, 175, 80, 0.3);
+      border-color: rgba(76, 175, 80, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.2rem;
+    }
+
+    .loading::after {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top: 3px solid #64b5f6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 1rem;
+    }
+
+    .error {
+      background: rgba(244, 67, 54, 0.1);
+      border: 1px solid rgba(244, 67, 54, 0.3);
+      color: #ef5350;
+      padding: 1.5rem 2rem;
+      border-radius: 16px;
+      text-align: center;
+      animation: shake 0.5s ease-in-out;
+      font-size: 1rem;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 4rem;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 1.2rem;
+    }
+
+    /* Animations */
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInCard {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content {
+        padding: 0 1rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .nav-section {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .main-content {
+        padding: 2rem 1rem;
+      }
+
+      .dashboard-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .search-container {
+        flex-direction: column;
+      }
+
+      .result-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .user-info {
+        display: none;
+      }
+    }
+    .score-bar {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  height: 10px;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.score-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4caf50, #81c784);
+  transition: width 0.3s ease;
+}
+
+.score-label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.file-upload-wrapper {
+  margin-top: 1.5rem;
+}
+
+.file-label {
+  display: block;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.4rem;
+}
+
+.file-input {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.file-input:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.tag {
+  display: inline-block;
+  background: rgba(100, 181, 246, 0.15);
+  color: #64b5f6;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  border-radius: 12px;
+  margin-right: 0.4rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid rgba(100, 181, 246, 0.3);
+}
+
+  </style>
+</head>
+<body>
+  <div class="background-animation"></div>
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <!-- Dashboard Header -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo">⚖️</div>
+        <div class="brand-info">
+          <h2>LegalDocAnalyser</h2>
+          <p>Supreme Court Database</p>
+        </div>
+      </div>
+
+      <nav class="nav-section">
+        <a href="#" class="nav-link active">Dashboard</a>
+        <a href="#" class="nav-link">Cases</a>
+        <a href="analytics.html" class="nav-link">Analytics</a>
+        <a href="about.html" class="nav-link">About Us</a>
+      </nav>
+
+      <div class="user-section" id="userSection">
+        <!-- Will be populated by JavaScript -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Search Section -->
+    <div class="search-section">
+      <h1 class="search-title">Supreme Court Case Search</h1>
+      <p class="search-subtitle">Discover similar legal cases with advanced semantic search powered by AI</p>
+      <div class="search-container">
+      <div class="search-wrapper">
+        <input
+          type="text"
+          id="queryInput"
+          class="search-input"
+          placeholder="Enter a legal case summary, keywords, or specific legal concepts..."
+        />
+      </div>
+      <button class="search-btn" onclick="handleSearch()">
+        🔍 Search
+      </button>
+    </div>
+
+<!-- Improved File Upload Section -->
+<div class="file-upload-wrapper">
+  <label for="fileInput" class="file-label">
+    📎 Or upload a case document (TXT or DOCX)
+  </label>
+  <br>
+  <input type="file" id="fileInput" class="file-input" accept=".txt,.docx,.pdf" />
+</div>
+
+    </div>
+
+    <div id="results" class="results"></div>
+  </main>
+
+  <script>
+    let fullResults = [];
+    let isLoggedIn = false;
+    let currentUser = null;
+
+    function escapeHtml(text) {
+  if (!text) return '';
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+function unescapeHtml(text) {
+  const div = document.createElement("div");
+  div.innerHTML = text;
+  return div.innerText || div.textContent;
+}
+
+function truncate(text, maxLength = 250) {
+  return text.length > maxLength
+    ? text.slice(0, maxLength) + '... <em>(click to expand)</em>'
+    : text;
+}
+
+
+    // Initialize the dashboard
+    function initDashboard() {
+      updateUserSection();
+     
+      // Add enter key support
+      document.getElementById('queryInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          runSearch();
+        }
+      });
+    }
+
+    // Update user section based on login status
+    function updateUserSection() {
+      const userSection = document.getElementById('userSection');
+     
+      if (isLoggedIn) {
+        userSection.innerHTML = `
+          <div class="user-avatar">${currentUser.initials}</div>
+          <div class="user-info">
+            <div class="user-name">${currentUser.name}</div>
+            <div class="user-role">${currentUser.role}</div>
+          </div>
+          <div class="auth-buttons">
+            <button class="btn btn-secondary" onclick="logout()">
+              🚪 Logout
+            </button>
+          </div>
+        `;
+      } else {
+        userSection.innerHTML = `
+          <div class="auth-buttons">
+            <button class="btn btn-secondary" onclick="login()">
+              👤 Login
+            </button>
+            <button class="btn btn-primary" onclick="signup()">
+              ✨ Sign Up
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // Authentication functions
+    function login() {
+      // Simulate login
+      currentUser = {
+        name: 'John Doe',
+        role: 'Legal Researcher',
+        initials: 'JD'
+      };
+      isLoggedIn = true;
+      updateUserSection();
+     
+      // Show success message
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.innerHTML = '<div style="background: rgba(76, 175, 80, 0.1); border: 1px solid rgba(76, 175, 80, 0.3); color: #81c784; padding: 1rem; border-radius: 12px; text-align: center; margin-bottom: 2rem;">✅ Welcome back, John! You are now logged in.</div>';
+      setTimeout(() => {
+        resultsDiv.innerHTML = '';
+      }, 3000);
+    }
+
+    function signup() {
+      // Simulate signup
+      currentUser = {
+        name: 'New User',
+        role: 'Legal Student',
+        initials: 'NU'
+      };
+      isLoggedIn = true;
+      updateUserSection();
+     
+      // Show success message
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.innerHTML = '<div style="background: rgba(76, 175, 80, 0.1); border: 1px solid rgba(76, 175, 80, 0.3); color: #81c784; padding: 1rem; border-radius: 12px; text-align: center; margin-bottom: 2rem;">🎉 Account created successfully! Welcome to LegalSearch Pro.</div>';
+      setTimeout(() => {
+        resultsDiv.innerHTML = '';
+      }, 3000);
+    }
+
+    function logout() {
+      isLoggedIn = false;
+      currentUser = null;
+      updateUserSection();
+     
+      // Show logout message
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.innerHTML = '<div style="background: rgba(255, 193, 7, 0.1); border: 1px solid rgba(255, 193, 7, 0.3); color: #ffc107; padding: 1rem; border-radius: 12px; text-align: center; margin-bottom: 2rem;">👋 You have been logged out successfully.</div>';
+      setTimeout(() => {
+        resultsDiv.innerHTML = '';
+      }, 3000);
+    }
+
+    function extractAppealYear(text) {
+      const match = text.match(/\bof\s+(\d{4})\b/i);
+      return match ? parseInt(match[1]) : null;
+    } 
+
+
+    async function runSearch(query) {
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.innerHTML = '';
+
+      if (!query) {
+        resultsDiv.innerHTML = '<div class="error">⚠️ Please enter a legal case summary or keywords to search.</div>';
+        return;
+      }
+
+      resultsDiv.innerHTML = '<div class="loading">🔎 Analyzing legal documents and finding similar cases...</div>';
+
+      try {
+        const response = await fetch('http://localhost:8000/search', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ summary: query })
+        });
+
+        if (!response.ok) {
+          throw new Error(`Server returned status ${response.status}`);
+        }
+
+        const data = await response.json();
+        data.forEach(doc => {
+        doc.year = extractAppealYear(doc.document);
+      });
+
+        fullResults = data;
+
+        resultsDiv.innerHTML = '';
+
+        if (!data.length) {
+          resultsDiv.innerHTML = '<div class="no-results">🔍 No similar cases found. Try different keywords, broader terms, or check your spelling.</div>';
+          return;
+        }
+
+        data.forEach((doc, index) => {
+          const card = document.createElement('div');
+          card.className = 'result-card';
+          card.style.animationDelay = `${index * 0.15}s`;
+         
+          const caseTags = Array.isArray(doc.case_type) && doc.case_type.length
+          ? doc.case_type.map(type => `<span class="tag">${type}</span>`).join(' ')
+          : '<span class="tag">Unknown</span>';
+
+        card.innerHTML = `
+          <div class="result-title">
+            📋 Case: ${index + 1}
+            <span style="font-size: 0.85rem; color: #aaa;">(${doc.year || 'Year N/A'} | ${doc.location || 'Unknown'})</span>
+          </div>
+          <div class="tag-container" style="margin: 0.5rem 0 1rem;">${caseTags}</div>
+          <div class="result-content summary" data-full="${escapeHtml(doc.summary)}">${truncate(doc.summary)}</div>
+          <div class="result-footer">
+            <div class="score-bar">
+              <div class="score-fill" style="width: ${doc.score * 100}%"></div>
+            </div>
+            <div class="score-label">Relevance: ${(doc.score * 100).toFixed(2)}%</div>
+            <button class="download-btn" onclick="downloadDocument(${index})">
+              📄 Download Full Document
+            </button>
+          </div>
+        `;
+
+
+         
+          resultsDiv.appendChild(card);
+        });
+      } catch (error) {
+        resultsDiv.innerHTML = `<div class="error">⚠️ Connection Error: ${error.message}<br><small>Please check if the server is running on localhost:8000</small></div>`;
+        console.error(error);
+      }
+    }
+
+    function downloadDocument(index) {
+      const doc = fullResults[index];
+      const blob = new Blob([doc.document], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `supreme_court_case_${index + 1}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    // Initialize dashboard on page load
+    document.addEventListener('DOMContentLoaded', initDashboard);
+    document.addEventListener('click', function (e) {
+  if (e.target.classList.contains('summary')) {
+    const isTruncated = e.target.innerHTML.includes('(click to expand)');
+    const full = e.target.dataset.full;
+    e.target.innerHTML = isTruncated
+      ? unescapeHtml(full) + ' <em>(click to collapse)</em>'
+      : truncate(unescapeHtml(full));
+  }
+});
+  function handleSearch() {
+    const file = document.getElementById("fileInput").files[0];
+    const query = document.getElementById("queryInput").value.trim();
+
+    if (file) {
+      readFileAndSearch(file);
+    } else if (query) {
+      runSearch(query);
+    } else {
+      document.getElementById('results').innerHTML =
+        '<div class="error">⚠️ Please enter text or upload a document to search.</div>';
+    }
+  }
+  function readFileAndSearch(file) {
+  const reader = new FileReader();
+
+  reader.onload = function (e) {
+    const fileText = e.target.result;
+    runSearch(fileText);
+  };
+
+  reader.onerror = function () {
+    document.getElementById('results').innerHTML =
+      '<div class="error">❌ Failed to read the file. Please try again.</div>';
+  };
+
+  if (file.type === "application/pdf") {
+    document.getElementById('results').innerHTML =
+      '<div class="error">📄 PDF reading not supported yet. Use TXT or DOCX.</div>';
+  } else {
+    reader.readAsText(file);
+  }
+}
+
+  </script>
+</body>
+</html>

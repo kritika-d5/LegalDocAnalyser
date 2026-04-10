@@ -1,0 +1,7 @@
+google-cloud-storage
+vertexai
+pymongo
+python-dotenv
+fastapi
+uvicorn
+sentence-transformers

@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About LegalSearch Pro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0f;
+      min-height: 100vh;
+      color: #ffffff;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated moving background */
+    .background-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: linear-gradient(45deg, #0a0a0f 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    .floating-shapes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 50%;
+      animation: float 20s infinite linear;
+    }
+
+    .shape:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      left: 10%;
+      animation-delay: 0s;
+      animation-duration: 20s;
+    }
+
+    .shape:nth-child(2) {
+      width: 120px;
+      height: 120px;
+      left: 20%;
+      animation-delay: 2s;
+      animation-duration: 25s;
+    }
+
+    .shape:nth-child(3) {
+      width: 60px;
+      height: 60px;
+      left: 70%;
+      animation-delay: 4s;
+      animation-duration: 18s;
+    }
+
+    .shape:nth-child(4) {
+      width: 100px;
+      height: 100px;
+      left: 80%;
+      animation-delay: 6s;
+      animation-duration: 22s;
+    }
+
+    .shape:nth-child(5) {
+      width: 90px;
+      height: 90px;
+      left: 50%;
+      animation-delay: 8s;
+      animation-duration: 24s;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Dashboard Header */
+    .dashboard-header {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #64b5f6 0%, #1976d2 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .brand-info h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, #64b5f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-info p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .nav-section {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #64b5f6;
+    }
+
+    .nav-link.active {
+      background: rgba(100, 181, 246, 0.2);
+      color: #64b5f6;
+    }
+
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #42a5f5 0%, #1976d2 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(66, 165, 245, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(66, 165, 245, 0.4);
+    }
+
+    /* Main Content */
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      text-align: center;
+      padding: 4rem 0;
+      margin-bottom: 4rem;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 0%, #64b5f6 50%, #42a5f5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: textGlow 2s ease-in-out infinite alternate;
+    }
+
+    .hero-subtitle {
+      font-size: 1.3rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #64b5f6;
+      display: block;
+      animation: countUp 2s ease-out;
+    }
+
+    .hero-stat-label {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 0.5rem;
+    }
+
+    /* Info Sections */
+    .info-section {
+      margin-bottom: 4rem;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    .section-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 3rem;
+      margin-bottom: 2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #42a5f5, #1976d2, #64b5f6);
+      animation: shimmer 2s linear infinite;
+    }
+
+    .section-card:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-icon {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #42a5f5 0%, #1976d2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, #64b5f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-content {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Tech Stack Grid */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .tech-item {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent 30%, rgba(100, 181, 246, 0.1) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+
+    .tech-item:hover::before {
+      transform: translateX(100%);
+    }
+
+    .tech-item:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(100, 181, 246, 0.3);
+    }
+
+    .tech-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .tech-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #64b5f6;
+      margin-bottom: 0.5rem;
+    }
+
+    .tech-description {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, #42a5f5, #1976d2);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      color: #64b5f6;
+    }
+
+    .feature-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .feature-description {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.7;
+    }
+
+    /* Statistics Section */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(100, 181, 246, 0.1) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .stat-card:hover::after {
+      opacity: 1;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #64b5f6;
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .stat-label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1rem;
+      position: relative;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      margin-bottom: 4rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .contact-icon {
+      font-size: 3rem;
+      color: #64b5f6;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+    }
+
+    .contact-link {
+      color: #64b5f6;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-link:hover {
+      color: #42a5f5;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      margin-top: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, rgba(66, 165, 245, 0.05) 0%, rgba(25, 118, 210, 0.05) 100%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .cta-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 0%, #64b5f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+    }
+
+    .cta-description {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #64b5f6;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 4rem;
+      padding: 2rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Animations */
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.02); opacity: 0.8; }
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    @keyframes textGlow {
+      0% { text-shadow: 0 0 20px rgba(100, 181, 246, 0.5); }
+      100% { text-shadow: 0 0 30px rgba(100, 181, 246, 0.8), 0 0 40px rgba(66, 165, 245, 0.3); }
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    @keyframes countUp {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content {
+        padding: 0 1rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .nav-section {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .main-content {
+        padding: 2rem 1rem;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-stats {
+        gap: 1.5rem;
+      }
+
+      .section-card {
+        padding: 2rem;
+      }
+
+      .tech-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-title {
+        font-size: 2rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-animation"></div>
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <!-- Dashboard Header -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo">⚖️</div>
+        <div class="brand-info">
+          <h2>LegalSearch Pro</h2>
+          <p>Supreme Court Database</p>
+        </div>
+      </div>
+
+      <nav class="nav-section">
+        <a href="" class="nav-link">Dashboard</a>
+        <a href="#" class="nav-link">Cases</a>
+        <a href="#" class="nav-link">Analytics</a>
+        <a href="#" class="nav-link active">About Us</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <h1 class="hero-title">About LegalSearch Pro</h1>
+      <p class="hero-subtitle">
+        Revolutionizing legal research with AI-powered semantic search technology.
+        Discover similar cases, analyze legal precedents, and accelerate your research workflow.
+      </p>
+    </section>
+
+    <!-- Project Overview -->
+    <section class="info-section">
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-icon">🎯</span>
+          <h2 class="section-title">Project Overview</h2>
+        </div>
+        <div class="section-content">
+          <p>
+            LegalSearch Pro is an advanced AI-powered legal research platform that transforms how legal professionals
+            discover and analyze Supreme Court cases. Our system leverages cutting-edge natural language processing
+            and machine learning algorithms to provide semantic search capabilities that go beyond traditional keyword matching.
+          </p>
+          <br>
+          <p>
+            Built as a comprehensive solution for legal researchers, attorneys, law students, and legal scholars,
+            our platform processes over 50,000 Supreme Court cases spanning decades of legal precedents. The system
+            understands context, legal concepts, and case relationships to deliver highly relevant results that
+            accelerate research and improve legal analysis accuracy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features -->
+    <section class="info-section">
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-icon">✨</span>
+          <h2 class="section-title">Key Features</h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-icon">🧠</span>
+            <h3 class="feature-title">AI-Powered Semantic Search</h3>
+            <p class="feature-description">
+              Advanced NLP algorithms understand legal context and concepts, delivering relevant results
+              even when exact keywords don't match.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">⚡</span>
+            <h3 class="feature-title">Lightning Fast Results</h3>
+            <p class="feature-description">
+              Search through thousands of cases in milliseconds with our optimized vector database
+              and intelligent caching system.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">📊</span>
+            <h3 class="feature-title">Relevance Scoring</h3>
+            <p class="feature-description">
+              Each result includes a relevance score based on semantic similarity, legal precedent
+              importance, and contextual relevance.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">📱</span>
+            <h3 class="feature-title">Responsive Design</h3>
+            <p class="feature-description">
+              Access your legal research from any device with our fully responsive, mobile-optimized
+              interface designed for modern workflows.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🔒</span>
+            <h3 class="feature-title">Secure & Reliable</h3>
+            <p class="feature-description">
+              Enterprise-grade security with 99.9% uptime guarantee, ensuring your research is
+              always available when you need it.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">📄</span>
+            <h3 class="feature-title">Full Document Access</h3>
+            <p class="feature-description">
+              Download complete case documents, summaries, and legal opinions with proper citations
+              for your research and documentation needs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section class="info-section">
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-icon">🛠️</span>
+          <h2 class="section-title">Technology Stack</h2>
+        </div>
+        <div class="section-content">
+          <p>Our platform is built using modern, scalable technologies that ensure high performance, reliability, and maintainability:</p>
+        </div>
+        <div class="tech-grid">
+            <div class="tech-item">
+            <span class="tech-icon">☁️</span>
+            <h3 class="tech-name">Google Cloud</h3>
+            <p class="tech-description">Hosting the backend Python API that performs semantic search and connects to MongoDB Atlas.</p>
+          </div>
+        <div class="tech-item">
+            <span class="tech-icon">🔍</span>
+            <h3 class="tech-name">MongoDB</h3>
+            <p class="tech-description">Vector database for efficient similarity search and retrieval of legal documents</p>
+          </div>
+          <div class="tech-item">
+            <span class="tech-icon">🐍</span>
+            <h3 class="tech-name">Python</h3>
+            <p class="tech-description">Core backend development with FastAPI framework for high-performance API endpoints</p>
+          </div>
+          <div class="tech-item">
+            <span class="tech-icon"
+            >🚀</span>
+            <h3 class="tech-name">FastAPI</h3>
+            <p class="tech-description">Modern, fast web framework for building APIs with automatic interactive documentation</p>
+          </div>
+          <div class="tech-item">
+            <span class="tech-icon">🤖</span>
+            <h3 class="tech-name">Transformers</h3>
+            <p class="tech-description">State-of-the-art NLP models for semantic understanding and text embedding generation</p>
+          </div>
+          <div class="tech-item">
+            <span class="tech-icon">🎨</span>
+            <h3 class="tech-name">HTML CSS</h3>
+            <p class="tech-description">Frontend interface to input case queries and view matching legal documents with a modern UI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Data Sources -->
+    <section class="info-section">
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-icon">🗂️</span>
+          <h2 class="section-title">Data Sources & Coverage</h2>
+        </div>
+        <div class="section-content">
+          <p>
+            Our comprehensive database includes Supreme Court cases from multiple authoritative sources,
+            ensuring complete coverage and accuracy of legal precedents. All data is continuously updated
+            and verified for authenticity and completeness.
+          </p>
+          <br>
+          <p>
+            <strong>Coverage Period:</strong> 1789 - Present<br>
+            <strong>Update Frequency:</strong> Real-time synchronization with official court records<br>
+            <strong>Data Verification:</strong> Multi-source cross-referencing and automated validation<br>
+            <strong>Access Level:</strong> Full-text search with complete document retrieval
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="info-section">
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-icon">⚙️</span>
+          <h2 class="section-title">How It Works</h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-icon">1️⃣</span>
+            <h3 class="feature-title">Query Processing</h3>
+            <p class="feature-description">
+              Your search query is analyzed using advanced NLP to understand legal concepts,
+              entities, and context beyond simple keyword matching.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">2️⃣</span>
+            <h3 class="feature-title">Semantic Embedding</h3>
+            <p class="feature-description">
+              Legal documents are converted into high-dimensional vectors that capture
+              semantic meaning and legal relationships between cases.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">3️⃣</span>
+            <h3 class="feature-title">Vector Search</h3>
+            <p class="feature-description">
+              Our vector database performs similarity search to find the most relevant
+              cases based on semantic similarity rather than exact text matches.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2024 LegalDocAnalyser. All rights reserved. | Privacy Policy | Terms of Service</p>
+      <p>Powered by Advanced AI & Machine Learning Technologies</p>
+    </div>
+  </footer>
+
+  <script>
+    // Add smooth scrolling and interactive animations
+    document.addEventListener('DOMContentLoaded', function() {
+      // Intersection Observer for animation triggers
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animationDelay = '0s';
+            entry.target.style.animationPlayState = 'running';
+          }
+        });
+      }, observerOptions);
+
+      // Observe all animated elements
+      const animatedElements = document.querySelectorAll('.info-section, .tech-item, .feature-card, .stat-card');
+      animatedElements.forEach(el => {
+        observer.observe(el);
+      });
+
+      // Add click handlers for navigation
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          // Remove active class from all links
+          document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+          // Add active class to clicked link
+          this.classList.add('active');
+        });
+      });
+
+      // Smooth scroll for CTA buttons
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Add hover effects for cards
+      const cards = document.querySelectorAll('.section-card, .tech-item, .feature-card, .stat-card, .contact-card');
+      cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateY(-8px) scale(1.02)';
+        });
+       
+        card.addEventListener('mouseleave', function() {
+          this.style.transform = 'translateY(0) scale(1)';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
